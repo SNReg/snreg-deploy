@@ -20,6 +20,15 @@ https:
     type: LoadBalancer
     port: 443
 
+# Optional notification email. Empty host = in-app notifications only. The password, if the
+# relay needs one, goes in existingSecret under the key smtp-password.
+smtp:
+  host: ""
+  port: 587
+  security: starttls   # starttls | tls | none
+  username: ""
+  from: ""             # e.g. "SNReg <snreg@example.org>"
+
 wireguard:
   enabled: true
   port: 51820

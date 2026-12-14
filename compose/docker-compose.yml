@@ -17,6 +17,13 @@ services:
       SNREG_TLS_CERT: /etc/snreg/tls.crt
       SNREG_TLS_KEY: /etc/snreg/tls.key
       SNREG_WG_ENABLED: ${SNREG_WG_ENABLED:-true}
+      # Notification email (optional): set SNREG_SMTP_HOST and SNREG_SMTP_FROM in .env.
+      SNREG_SMTP_HOST: ${SNREG_SMTP_HOST:-}
+      SNREG_SMTP_PORT: ${SNREG_SMTP_PORT:-587}
+      SNREG_SMTP_SECURITY: ${SNREG_SMTP_SECURITY:-starttls}
+      SNREG_SMTP_USERNAME: ${SNREG_SMTP_USERNAME:-}
+      SNREG_SMTP_PASSWORD: ${SNREG_SMTP_PASSWORD:-}
+      SNREG_SMTP_FROM: ${SNREG_SMTP_FROM:-}
     depends_on:
       db:
         condition: service_healthy

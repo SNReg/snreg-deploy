@@ -43,6 +43,22 @@ spec:
             - name: SNREG_WG_ENDPOINT
               value: {{ . | quote }}
             {{- end }}
+            {{- with .Values.smtp }}
+            {{- if .host }}
+            - name: SNREG_SMTP_HOST
+              value: {{ .host | quote }}
+            - name: SNREG_SMTP_PORT
+              value: {{ .port | quote }}
+            - name: SNREG_SMTP_SECURITY
+              value: {{ .security | quote }}
+            - name: SNREG_SMTP_USERNAME
+              value: {{ .username | quote }}
+            - name: SNREG_SMTP_FROM
+              value: {{ required "smtp.from is required with smtp.host" .from | quote }}
+            - name: SNREG_SMTP_PASSWORD
+              valueFrom: { secretKeyRef: { name: {{ $secret }}, key: smtp-password, optional: true } }
+            {{- end }}
+            {{- end }}
           volumeMounts: &mounts
             - { name: tls, mountPath: /etc/snreg/tls, readOnly: true }
       containers:
